@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SitecoreAI RTE Profile Manager</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <h1>RTE Profile<br>Manager</h1>
+        <span class="badge">SitecoreAI</span>
+      </div>
+      <nav id="nav">
+        <button class="nav-item active" data-tab="connect">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Connect
+        </button>
+        <button class="nav-item" data-tab="profiles" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          Profiles
+        </button>
+        <button class="nav-item" data-tab="sites" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          Sites
+        </button>
+        <button class="nav-item" data-tab="api-inspector" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          API Inspector
+        </button>
+        <button class="nav-item" data-tab="about">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          About
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div id="connection-status" class="status disconnected">
+          <span class="status-dot"></span>
+          Disconnected
+        </div>
+      </div>
+    </aside>
+    <main id="content">
+      <!-- Rendered by JS -->
+    </main>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toast-container"></div>
+
+  <!-- Import JSON modal -->
+  <div id="json-import-overlay" class="modal-overlay hidden">
+    <div class="modal json-import-modal">
+      <h3>Import from JSON</h3>
+      <p class="modal-hint">Paste your editor profile JSON below. It should include <code>toolbar.items</code> and optionally <code>style.definitions</code>.</p>
+      <div class="form-group">
+        <label for="json-import-input">Profile JSON</label>
+        <textarea id="json-import-input" class="json-import-textarea" placeholder='{"toolbar":{"items":["bold","italic","|",...]},"style":{"definitions":[]}}' rows="12"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="json-import-cancel">Cancel</button>
+        <button class="btn btn-primary" id="json-import-apply">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Group modal -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal" id="group-modal">
+      <h3>Create Toolbar Group</h3>
+      <div class="form-group">
+        <label for="group-name">Group ID</label>
+        <input type="text" id="group-name" placeholder="e.g. formatting">
+      </div>
+      <div class="form-group">
+        <label for="group-label">Display Label</label>
+        <input type="text" id="group-label" placeholder="e.g. Formatting">
+      </div>
+      <div class="form-group">
+        <label for="group-icon">Icon</label>
+        <select id="group-icon">
+          <option value="text">Text</option>
+          <option value="plus">Plus</option>
+          <option value="paragraph">Paragraph</option>
+          <option value="threeVerticalDots">Three Dots</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Select Items</label>
+        <div id="group-items-list" class="group-items-checklist"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="modal-cancel">Cancel</button>
+        <button class="btn btn-primary" id="modal-save">Create Group</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
